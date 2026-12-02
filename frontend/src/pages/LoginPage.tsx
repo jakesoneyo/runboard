@@ -19,7 +19,7 @@ export function LoginPage() {
 
   return (
     <div className="grid min-h-dvh grid-cols-1 md:grid-cols-[1.4fr_1fr]">
-      <div className="relative flex flex-col justify-between overflow-hidden bg-ink px-8 py-12 text-paper md:px-14 md:py-16">
+      <div className="relative flex flex-col justify-between gap-8 overflow-hidden bg-ink px-8 py-12 text-paper md:px-14 md:py-16">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-40"
