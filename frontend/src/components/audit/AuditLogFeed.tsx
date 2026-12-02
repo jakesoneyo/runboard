@@ -37,7 +37,7 @@ export function AuditLogFeed({ items }: { items: AuditLogItem[] }) {
             </span>
             <span className="text-ink/65">
               {log.targetType}
-              {log.targetId ? ` · ${log.targetId.slice(0, 8)}` : ""}
+              {log.targetId ? ` · ${log.targetId.slice(-8)}` : ""}
             </span>
           </div>
         </div>

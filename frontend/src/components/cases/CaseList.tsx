@@ -87,7 +87,7 @@ export function CaseList({
             className="group flex items-center gap-3.5 border-b border-paper-line px-6 py-3.5 last:border-b-0 hover:bg-paper"
           >
             <span className="w-14 flex-none text-[10.5px] text-ink/40">
-              {item.id.slice(0, 6)}
+              {item.id.slice(-6)}
             </span>
             <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">
               {item.title}
