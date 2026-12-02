@@ -28,10 +28,14 @@ export function getSocket(): Socket {
   return socket;
 }
 
-/** 로그인 후 최초 1회 또는 이미 연결된 경우 재사용. AppShell 마운트 시 호출된다. */
+/**
+ * 로그인 후 최초 1회 또는 이미 연결된 경우 재사용. AppShell 마운트 시 호출된다.
+ * `connected`가 아니라 `active`로 가드한다 — 연결 진행 중에 AppShell과 실행 보드 훅이 연달아 호출하면
+ * CONNECT 패킷이 두 번 나가 서버에 소켓이 이중 생성되고 run:join ack가 유실됐다(프레즌스 0명).
+ */
 export function connectSocket(): Socket {
   const s = getSocket();
-  if (!s.connected) s.connect();
+  if (!s.active) s.connect();
   return s;
 }
 
