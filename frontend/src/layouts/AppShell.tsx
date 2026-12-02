@@ -31,13 +31,13 @@ export function AppShell() {
       <FrameMarks />
       <Toast />
 
-      <header className="sticky top-0 z-20 flex h-[60px] items-center justify-between gap-4 border-b-2 border-ink bg-paper-raised px-6">
+      <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b-2 border-ink bg-paper-raised px-4 py-2 md:h-[60px] md:flex-nowrap md:px-6 md:py-0">
         <div className="flex items-center gap-2.5 text-[18px] font-extrabold tracking-[-0.02em] whitespace-nowrap">
           <span className="h-[9px] w-[9px] bg-accent" />
           RUNBOARD
         </div>
 
-        <nav className="flex gap-0.5 overflow-x-auto">
+        <nav className="order-last flex w-full gap-0.5 overflow-x-auto md:order-none md:w-auto">
           <NavLink
             to="/dashboard"
             className={({ isActive }) =>
@@ -90,14 +90,14 @@ export function AppShell() {
           </NavLink>
         </nav>
 
-        <div className="flex flex-none items-center gap-2.5">
+        <div className="flex min-w-0 flex-none items-center gap-2.5">
           {orgs.length > 0 && current && (
             <div className="relative">
               <select
                 aria-label="조직 선택"
                 value={current.id}
                 onChange={(e) => setCurrentOrgId(e.target.value)}
-                className="min-w-[180px] appearance-none border-[1.5px] border-ink bg-white px-3 py-2 text-[13px] font-bold"
+                className="min-w-[120px] md:min-w-[180px] appearance-none border-[1.5px] border-ink bg-white px-3 py-2 text-[13px] font-bold"
               >
                 {orgs.map((org) => (
                   <option key={org.id} value={org.id}>
@@ -108,7 +108,7 @@ export function AppShell() {
             </div>
           )}
           {current && (
-            <div className="flex items-center gap-2 border-[1.5px] border-ink px-2.5 py-1.5 text-[11px] font-bold">
+            <div className="hidden items-center gap-2 border-[1.5px] border-ink px-2.5 py-1.5 text-[11px] font-bold md:flex">
               <span className="flex h-5 w-5 items-center justify-center bg-accent text-[10px] font-extrabold text-white">
                 {user?.name?.slice(0, 2).toUpperCase() ?? "??"}
               </span>
@@ -122,7 +122,7 @@ export function AppShell() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1360px] px-6 py-10 pb-24">
+      <main className="mx-auto max-w-[1360px] px-4 md:px-6 py-10 pb-24">
         {isLoading ? (
           <p className="text-[13px] text-ink/60">불러오는 중...</p>
         ) : orgs.length === 0 ? (

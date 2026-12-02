@@ -79,7 +79,7 @@ export function DashboardPage() {
             </p>
           ) : (
             <ResponsiveContainer width="100%" height={220}>
-              <LineChart data={trend} margin={{ left: -20 }}>
+              <LineChart data={trend} margin={{ left: -20, right: 12 }}>
                 <CartesianGrid
                   stroke={CHART_COLORS.paperLineStrong}
                   vertical={false}
@@ -88,6 +88,8 @@ export function DashboardPage() {
                   dataKey="name"
                   tick={{ fontSize: 9, fontFamily: "var(--font-mono)" }}
                   tickLine={false}
+                  interval="preserveStartEnd"
+                  padding={{ left: 8, right: 8 }}
                 />
                 <YAxis
                   domain={[0, 1]}
@@ -202,7 +204,7 @@ export function DashboardPage() {
         </ResponsiveContainer>
       </div>
 
-      <div className="flex border-[1.5px] border-ink">
+      <div className="grid grid-cols-2 border-[1.5px] border-ink md:flex">
         <StripCell label="ACTIVE RUNS" value={summary.runs.active} />
         <StripCell label="COMPLETED RUNS" value={summary.runs.completed} />
         <StripCell label="TOTAL CASES" value={summary.cases.total} />
@@ -214,7 +216,7 @@ export function DashboardPage() {
 
 function StripCell({ label, value }: { label: string; value: number }) {
   return (
-    <div className="flex-1 border-l-[1.5px] border-paper-line-strong px-6 py-5 first:border-l-0">
+    <div className="flex-1 border-l-[1.5px] border-paper-line-strong px-4 py-4 md:px-6 md:py-5 odd:border-l-0 md:odd:border-l-[1.5px] md:first:border-l-0 [&:nth-child(n+3)]:border-t-[1.5px] md:[&:nth-child(n+3)]:border-t-0">
       <div className="mb-2 text-[10.5px] font-extrabold tracking-[0.05em] text-ink/50">
         {label}
       </div>
