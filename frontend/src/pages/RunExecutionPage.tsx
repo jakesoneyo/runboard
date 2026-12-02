@@ -57,7 +57,10 @@ export function RunExecutionPage() {
         </div>
       </div>
 
-      <ParticipantAvatars participants={participants} />
+      <ParticipantAvatars
+        participants={participants}
+        live={run.status === "IN_PROGRESS"}
+      />
       <RunProgressBar counters={run} />
 
       {!canRecord && run.status === "IN_PROGRESS" && (
