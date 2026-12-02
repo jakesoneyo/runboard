@@ -13,7 +13,12 @@ export function Modal({
 }) {
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/40 p-6 md:items-center">
-      <div className="w-full max-w-2xl border-2 border-ink bg-paper-raised">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className="w-full max-w-2xl border-2 border-ink bg-paper-raised"
+      >
         <div className="flex items-center justify-between border-b-[1.5px] border-ink px-6 py-4">
           <h2 className="text-[15px] font-extrabold">{title}</h2>
           <button
