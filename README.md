@@ -115,6 +115,7 @@ cp .env.example .env            # DATABASE_URL/DIRECT_URL/JWT_SECRET 등 값 채
 npm install
 npx prisma migrate deploy       # 마이그레이션 적용
 npm run seed:demo               # 데모 계정·샘플 데이터 시드(idempotent)
+npm run seed:members            # 데모 조직에 멤버 3명 추가·실행 배정(API_URL로 대상 지정, idempotent)
 npm run start:dev               # http://localhost:3000 (Swagger: /api/docs, 헬스체크: /health)
 
 # 3) 프론트 (새 터미널)
